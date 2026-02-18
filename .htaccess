@@ -1,0 +1,42 @@
+# حماية الموقع - رؤوس أمان (تعمل على استضافة Apache)
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    # منع تخزين الصفحات الحساسة في الكاش (اختياري لصفحات تحتوي بيانات)
+    # Header set Cache-Control "no-store, no-cache, must-revalidate"
+</IfModule>
+
+# إجبار HTTPS إن كان السيرفر يدعمه (أزل التعليق إذا كان لديك شهادة SSL)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# منع عرض قائمة ملفات المجلد
+Options -Indexes
+
+# إخفاء معلومات السيرفر (إن دعمته الاستضافة)
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+</IfModule>
+
+# حماية ملفات حساسة من الوصول المباشر
+<FilesMatch "\.(env|log|ini|config|sql|sqlite|db|bak|key|pem|htaccess|htpasswd)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# منع الوصول لامتدادات تنفيذية إذا لم تكن مستخدمة في الموقع (أزل القسم إذا أضفت PHP لاحقاً)
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteRule \.(php|phtml|pl|py|cgi|asp|aspx|sh)$ - [F,L]
+# </IfModule>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https: blob:; frame-ancestors 'self'; base-uri 'self';">
+    <title>أكاديمية DIY للتقوية والدروس أونلاين</title>
+   <link rel="shortcut icon" href="hg.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="diy-academy.css">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="brand">
+                <div class="brand-logo">
+                    <!-- ضع ملف اللوجو باسم diy-logo.png في نفس مجلد الموقع -->
+                    <img src="hg.png" alt="DIY Academy Logo">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">أكاديمية DIY</span>
+                    <span class="brand-subtitle">دروس تقوية أونلاين مع أفضل المدرسين</span>
+                </div>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="القائمة">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">الرئيسية</a>
+                <a href="#about">عن الأكاديمية</a>
+                <a href="#teachers">المدرسون</a>
+                <a href="#tracks">المسارات</a>
+                <a href="#how-it-works">آلية العمل</a>
+                <a href="#pricing">الأسعار</a>
+                <a href="#faq">الأسئلة الشائعة</a>
+                <a href="#contact" class="nav-cta">احجز درساً</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- البطل / الهيرو -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>خذ دروسك أونلاين كأنك في السنتر بالضبط</h1>
+                <p class="hero-subtitle">
+                    اكــاديـــمــيــة<strong>DIY</strong> تجمع بين أفضل المدرسين والطلاب في مكان واحد.
+                    دروس تقوية فردية وجماعية أونلاين، بجداول مرنة، وشفافية كاملة في الأسعار والتقييمات.
+                </p>
+                <div class="hero-badges">
+                    <div class="badge">
+                        <span class="badge-number">+1200</span>
+                        <span class="badge-label">طالب نشط</span>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-number">+60</span>
+                        <span class="badge-label">مدرس معتمد</span>
+                    </div>
+                    <div class="badge">
+                        <span class="badge-number">4.9/5</span>
+                        <span class="badge-label">متوسط التقييمات</span>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="scrollToSection('booking')">
+                        احجز درس تجريبي الآن
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('teachers')">
+                        استعرض المدرسين
+                    </button>
+                </div>
+                <p class="hero-note">
+                    للحجز أو الاستفسار السريع: 
+                    <a href="#" id="heroWhatsApp" class="hero-phone">اضغط للواتساب</a>
+                    <span class="hero-phone-note"> – سيتم فتح محادثة جاهزة بالبيانات</span>
+                </p>
+            </div>
+            <div class="hero-card">
+                <div class="hero-session-card">
+                    
+                    <ul class="hero-list">
+                        <li>اختيار المرحلة (ابتدائي – إعدادي – ثانوي  )</li>
+                        <li>تحديد المادة والمدرس المناسب</li>
+                        <li>احجز اول حصة لك مجانا </li>
+                        <li>دروس أونلاين مباشرة (فردي / مجموعة صغيرة)</li>
+                        <li>تسجيل الحصة وإرسالها للطالب (عند الطلب)</li>
+                    </ul>
+                    <button class="btn btn-full" onclick="scrollToSection('booking')">
+                        ابدأ الحجز أونلاين
+                    </button>
+                    <p class="hero-mini-text">لا يوجد دفع أونلاين إجباري – يمكن إتمام الدفع بعد التواصل على الواتساب.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- عن الأكاديمية -->
+    <section id="about" class="section">
+        <div class="container section-grid">
+            <div>
+                <h2 class="section-title">عن أكاديمية DIY</h2>
+                <p class="section-text">
+                    أكاديمية <strong>DIY</strong> منصة تعليمية أونلاين تساعد الطلاب على
+                    تعويض فرق السنتر من البيت، مع متابعة حقيقية، وجداول واضحة، وتقارير شهرية
+                    لأولياء الأمور. نركز على الفهم، حل الأسئلة، والمتابعة المستمرة وليس الحفظ فقط.
+                </p>
+                <p class="section-text">
+                    كل مدرسينا يتم اختيارهم بناءً على الخبرة، أسلوب الشرح، وتقييمات الطلاب السابقة،
+                    مع شفافية كاملة في المعلومات عن كل مدرس قبل الحجز.
+                </p>
+            </div>
+            <div class="about-cards">
+                <div class="about-card">
+                    <h3>مراحل دراسية</h3>
+                    <p>من الصف الرابع الابتدائي حتى ثالثة ثانوي، مع مسارات خاصة للامتحانات الدولية.</p>
+                </div>
+                <div class="about-card">
+                    <h3>أنواع الدروس</h3>
+                    <p>دروس فردية، مجموعات صغيرة (من 3 إلى 6 طلاب)، ومراجعات مكثفة قبل الامتحان.</p>
+                </div>
+                <div class="about-card">
+                    <h3>سلاسة في الحجز</h3>
+                    <p>تملأ نموذج بسيط، وسيتم التواصل معك على الواتساب لتأكيد الموعد والدفع.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المدرسون / الأعضاء -->
+    <section id="teachers" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مدرسون متخصصون في كل مادة</h2>
+                <p class="section-subtitle">تعرف على أعضاء فريق التدريس في أكاديمية DIY</p>
+            </div>
+
+            <!-- ترتيب حسب + أزرار التصفية -->
+            <div class="teachers-controls">
+                <div class="sort-wrapper">
+                    <label for="teacherSort" class="sort-label">ترتيب:</label>
+                    <select id="teacherSort" class="sort-select" aria-label="ترتيب المدرسين">
+                        <option value="name-asc">أبجدي (أ–ي)</option>
+                        <option value="name-desc">أبجدي (ي–أ)</option>
+                        <option value="subject">حسب المادة</option>
+                        <option value="filter-لغة إنجليزية">لغة إنجليزية</option>
+                        <option value="filter-لغة عربية">لغة عربية</option>
+                        <option value="filter-رياضيات">رياضيات</option>
+                        <option value="filter-ماث">ماث</option>
+                        <option value="filter-ساينس">ساينس</option>
+                        <option value="filter-الدراسات الإجتماعية">الدراسات الإجتماعية</option>
+                        <option value="filter-قران كريم">قران كريم</option>
+                    </select>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="لغة إنجليزية">لغة إنجليزية</button>
+                <button class="filter-btn" data-filter="لغة عربية">لغة عربية</button>
+                <button class="filter-btn" data-filter="رياضيات">رياضيات</button>
+                <button class="filter-btn" data-filter="ماث">ماث</button>
+                <button class="filter-btn" data-filter="ساينس">ساينس</button>
+                <button class="filter-btn" data-filter="الدراسات الإجتماعية">الدراسات الإجتماعية</button>
+                <button class="filter-btn" data-filter="قران كريم">قران كريم</button>
+                </div>
+            </div>
+
+            <!-- الأعضاء - جميع المدرسين في شبكة واحدة (10) - صفوف متلاصقة -->
+            <div class="members-block">
+                <div class="members-grid members-grid-all">
+                    <article class="member-card" data-subject="لغة إنجليزية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ سامح</span>
+                            <span class="member-spec">لغة إنجليزية</span>
+                            <img src="wef.jpg" alt="أ/ سامح">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="لغة إنجليزية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ وسام</span>
+                            <span class="member-spec">لغة إنجليزية</span>
+                            <img src="WhatsApp Image 2026-02-15 at 8.56.13 PM (1).jpeg" alt="أ/ وسام">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="الدراسات الإجتماعية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ أحمد صبري</span>
+                            <span class="member-spec">الدراسات الإجتماعية</span>
+                            <img src="fvxg.jpeg" alt="أ/ أحمد صبري">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="ساينس">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ ريهام</span>
+                            <span class="member-spec">ساينس</span>
+                            <img src="wq.jpeg" alt="أ/ ريهام">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="لغة عربية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ رنده</span>
+                            <span class="member-spec">لغة عربية</span>
+                            <img src="ytoik.jpeg" alt="أ/ رنده">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="لغة إنجليزية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ هدير</span>
+                            <span class="member-spec">لغة إنجليزية</span>
+                            <img src="wefwq.jpeg" alt="أ/ هدير">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="ماث">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ سناء</span>
+                            <span class="member-spec">ماث</span>
+                            <img src="s.jpeg" alt="أ/ سناء">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="قران كريم">
+                        <div class="member-labels">
+                            <span class="member-name">بسمة/أ</span>
+                            <span class="member-spec">قران كريم</span>
+                            <img src="asfasf.jpeg" alt="بسمة/أ">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="رياضيات">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ علا</span>
+                            <span class="member-spec">رياضيات</span>
+                            <img src="sf.jpeg" alt="أ/ علا">
+                        </div>
+                    </article>
+                    <article class="member-card" data-subject="ساينس">
+                        <div class="member-labels">
+                            <span class="member-name">أ/ إيمان</span>
+                            <span class="member-spec">ساينس</span>
+                            <img src="h.jpeg" alt="أ/ إيمان">
+                        </div>
+                    </article>
+                     <article class="member-card" data-subject="لغة إنجليزية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/أحمد</span>
+                            <span class="member-spec">لغة عربية</span>
+                            <img src="أحمد 1 لغة عربية.jpg" alt="أ/أحمد">
+                              </article>
+                              <article class="member-card" data-subject="لغة إنجليزية">
+                        <div class="member-labels">
+                            <span class="member-name">أ/صفاء</span>
+                            <span class="member-spec">علوم</span>
+                            <img src="صفاء 1 علوم.jpg" alt="أ/صفاء">
+                              </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المسارات / المواد -->
+    <section id="tracks" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مسارات الأكاديمية</h2>
+                <p class="section-subtitle">اختر ما يناسب مرحلة الطالب</p>
+            </div>
+            <div class="tracks-grid">
+                <div class="track-card">
+                    <h3>المرحلة الابتدائية</h3>
+                    <ul>
+                        <li>تأسيس قوي في القراءة والكتابة والحساب</li>
+                        <li>متابعة الواجبات المدرسية</li>
+                        <li>حصص خفيفة وممتعة للأطفال</li>
+                    </ul>
+                </div>
+                <div class="track-card">
+                    <h3>المرحلة الإعدادية</h3>
+                    <ul>
+                        <li>تقوية في الرياضيات، عربي، إنجليزي، علوم</li>
+                        <li>مراجعات شهرية واختبارات قصيرة</li>
+                        <li>تحضير للمرحلة الثانوية</li>
+                    </ul>
+                </div>
+                <div class="track-card">
+                    <h3>المرحلة الثانوية</h3>
+                    <ul>
+                        <li>شرح منهج كامل + مراجعات نهائية</li>
+                        <li>حل نماذج على نمط الامتحان الرسمي</li>
+                        <li>متابعة خاصة قبل الامتحانات</li>
+                    </ul>
+                </div>
+                <div class="track-card">
+                    <h3> المهارات</h3>
+                    <ul>
+                        <li>مواد رياضيات، فيزياء، برمجة، ولغات</li>
+                        <li>كورسات مهارات (إكسل، برمجة، لغة إنجليزية)</li>
+                        <li>مساعدة في المشاريع والتقارير (ضمن ضوابط الشفافية)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- آلية العمل -->
+    <section id="how-it-works" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">كيف تتم العملية؟</h2>
+                <p class="section-subtitle">كل الخطوات واضحة وبشفافية كاملة</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3>تعبئة نموذج الحجز</h3>
+                    <p>تكتب بيانات الطالب، المرحلة، المواد المطلوبة، والأوقات المناسبة.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3>التواصل عبر الواتساب</h3>
+                    <p>يتم التواصل معك على الرقم الذي تضعه للتأكيد، واختيار المدرس المناسب.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3>تأكيد المواعيد والدفع</h3>
+                    <p>تتفق على عدد الحصص والأيام، مع توضيح الأسعار قبل البدء بشكل كامل.</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h3>بدء الحصص أونلاين</h3>
+                    <p>يتم إرسال رابط ثابت للحصص (Zoom / Google Meet / منصة خاصة) والمتابعة المستمرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسعار -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أسعار تقريبية للحصص</h2>
+                <p class="section-subtitle">الأسعار قد تختلف حسب المادة والمرحلة – يتم تأكيدها معك على الواتساب قبل الحجز النهائي.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>حصة فردية</h3>
+                    <p class="price-main">من 80 إلى 150 جنيه</p>
+                    <p class="price-note">لكل ساعة / حصة</p>
+                    <ul>
+                        <li>متابعة فردية 1:1</li>
+                        <li>خطة خاصة بكل طالب</li>
+                        <li>تقرير دوري لولي الأمر</li>
+                    </ul>
+                </div>
+                <div class="price-card price-card-featured">
+                    <h3>مجموعة صغيرة</h3>
+                    <p class="price-main">من 40 إلى 80 جنيه</p>
+                    <p class="price-note">لكل طالب في الحصة</p>
+                    <ul>
+                        <li>من 3 إلى 6 طلاب</li>
+                        <li>شرح تفاعلي وحل أسئلة مباشر</li>
+                        <li>أنسب اختيار من حيث السعر</li>
+                    </ul>
+                    <span class="price-tag">الأكثر طلباً</span>
+                </div>
+                <div class="price-card">
+                    <h3>مراجعات مكثفة</h3>
+                    <p class="price-main">بالاتفاق</p>
+                    <p class="price-note">قبل الامتحان</p>
+                    <ul>
+                        <li>مراجعة المنهج بالكامل</li>
+                        <li>نماذج امتحانات وحلول</li>
+                        <li>جدول مكثف قصير المدى</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section id="faq" class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الأسئلة الشائعة</h2>
+                <p class="section-subtitle">شفافية في كل التفاصيل</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>هل يمكن إلغاء الحصة أو تغيير موعدها؟</summary>
+                    <p>نعم، يمكن تغيير الموعد أو الإلغاء قبل الحصة بـ 24 ساعة على الأقل بدون أي مشكلة.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>هل هناك التزام بعدد محدد من الحصص؟</summary>
+                    <p>يمكنك البدء بحصة أو حصتين تجريبيتين، ثم الاتفاق على باقة شهرية إذا أحب الطالب أسلوب الشرح.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>كيف يكون الدفع؟</summary>
+                    <p>يتم الاتفاق على طريقة الدفع (تحويل – فودافون كاش – غيره) بعد التواصل على الواتساب قبل بدء الحصص.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>هل الحصص مسجلة؟</summary>
+                    <p>يمكن تسجيل الحصة وارسالها لولي الأمر أو الطالب عند الطلب، حسب سياسة كل مدرس.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- الحجز والتواصل -->
+    <section id="booking" class="section booking-section">
+        <div class="container section-grid">
+            <div>
+                <h2 class="section-title">احجز الآن أو اطلب استفسار</h2>
+                <p class="section-text">
+                    املأ البيانات التالية، واضغط على زر الواتساب. سيتم فتح محادثة جاهزة تحتوي على معلوماتك،
+                    ويمكنك إرسالها مباشرة لمشرف الأكاديمية.
+                </p>
+                <div class="whatsapp-highlight">
+                    
+                    <p><strong>رقم الأكاديمية للحجز والاستفسار:</strong></p>
+                    <p class="whatsapp-number">
+                        <span>واتساب:</span>
+                        <a href="#" id="staticWhatsApp">+201020034332</a>
+                    </p>
+                    <p class="small-note">
+                       
+                       
+                    </p>
+                </div>
+            </div>
+            <div class="booking-card">
+                <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+                    <div class="form-group">
+                        <label for="studentName">اسم الطالب</label>
+                        <input type="text" id="studentName" required placeholder="مثال: عمر أحمد">
+                    </div>
+                    <div class="form-group">
+                        <label for="parentPhone">رقم ولي الأمر</label>
+                        <input type="tel" id="parentPhone" required placeholder="مثال: 01XXXXXXXXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="stage">المرحلة الدراسية</label>
+                        <select id="stage" required>
+                            <option value="">اختر المرحلة</option>
+                            <optgroup label="المرحلة الابتدائية">
+                                <option value="صف رابع ابتدائي">صف رابع ابتدائي</option>
+                                <option value="صف خامس ابتدائي">صف خامس ابتدائي</option>
+                                <option value="صف سادس ابتدائي">صف سادس ابتدائي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الإعدادية">
+                                <option value="أول إعدادي">أول إعدادي</option>
+                                <option value="ثاني إعدادي">ثاني إعدادي</option>
+                                <option value="ثالث إعدادي">ثالث إعدادي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الثانوية">
+                                <option value="أول ثانوي">أول ثانوي</option>
+                                <option value="ثاني ثانوي">ثاني ثانوي</option>
+                                <option value="ثالث ثانوي">ثالث ثانوي</option>
+                            </optgroup>
+                            <optgroup label="أخرى">
+                                
+                                <option value="كورسات مهارات">كورسات مهارات</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <span class="form-label">المواد المطلوبة</span>
+                        <p class="form-hint form-hint-above">يمكنك اختيار أكثر من مادة</p>
+                        <div class="subjects-checkboxes" role="group" aria-label="اختر المواد">
+                            <label class="checkbox-label"><input type="checkbox" name="subjects" value="لغة عربية"> لغة عربية</label>
+                            <label class="checkbox-label"><input type="checkbox" name="subjects" value="لغة إنجليزية"> لغة إنجليزية</label>
+                            <label class="checkbox-label"><input type="checkbox" name="subjects" value="رياضيات"> رياضيات</label>
+                            <label class="checkbox-label"><input type="checkbox" name="subjects" value="ساينس"> ساينس</label>
+                            <label class="checkbox-label"><input type="checkbox" name="subjects" value="الدراسات الاجتماعية"> الدراسات الاجتماعية</label>
+                            <label class="checkbox-label"><input type="checkbox" name="subjects" value="ماث"> ماث</label>
+                        </div>
+                    </div>
+                   
+                    <div class="form-group">
+                        <label for="notes">ملاحظات إضافية (اختياري)</label>
+                        <textarea id="notes" rows="3" placeholder="أي صعوبات عند الطالب أو تفاصيل مهمة"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-full">
+                        إرسال البيانات على الواتساب
+                    </button>
+                    <p class="form-note">
+                        بالضغط على الزر سيتم فتح واتساب مع رسالة جاهزة تحتوي على بياناتك، يمكنك مراجعتها قبل الإرسال.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>أكاديمية DIY</h3>
+                <p>دروس تقوية أونلاين، بمرونة السنتر وراحة البيت.</p>
+            </div>
+            <div>
+                <h4>التواصل</h4>
+                <ul class="footer-list">
+                    <li>واتساب: <a href="#" id="footerWhatsApp">+201020034332</a></li>
+                    <li>يمكنك إضافة حسابات السوشيال ميديا هنا لاحقاً.</li>
+                </ul>
+            </div>
+            <div class="footer-copy">
+                <p>© <span id="year"></span> أكاديمية DIY – جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="diy-academy.js"></script>
+</body>
+</html>
+
